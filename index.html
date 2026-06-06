@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup 2026 Dashboard</title>
+    <!-- Connecting Link to standard independent Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-logo">
+            <span style="font-size: 2rem;">🏆</span>
+            <div class="logo-text">
+                <h1>FIFA 2026 HUB</h1>
+                <p>USA · Canada · Mexico</p>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#matches">Matches</a>
+            <a href="#photos">Gallery</a>
+            <a href="#videos">Videos</a>
+        </nav>
+    </header>
+
+    <section class="countdown-section">
+        <h2 class="countdown-title">Kickoff Telemetry Clock</h2>
+        <div id="clock" class="countdown-clock">00d : 00h : 00m : 00s</div>
+    </section>
+
+    <main class="dashboard-grid">
+
+        <!-- FIXTURE SECTION -->
+        <section id="matches" class="section-block">
+            <h3 class="section-title">Opening Match Fixtures</h3>
+            <div class="matches-container">
+                <div class="match-card">
+                    <div class="match-card-meta"><span>Group A · Match 1</span><span>June 11, 2026</span></div>
+                    <div class="match-vs-row">
+                        <div class="team-display"><span class="flag">🇲🇽</span><span class="team-name">Mexico</span></div>
+                        <div class="time-badge"><span class="time-label">Time (EAT)</span><span class="time-value">22:00</span></div>
+                        <div class="team-display"><span class="flag">🇿🇦</span><span class="team-name">South Africa</span></div>
+                    </div>
+                    <div class="stadium-footer">🏟 Estadio Azteca · Mexico City</div>
+                </div>
+                <div class="match-card">
+                    <div class="match-card-meta" style="color:var(--accent-yellow)"><span>Group C · Match 2</span><span>June 13, 2026</span></div>
+                    <div class="match-vs-row">
+                        <div class="team-display"><span class="flag">🇧🇷</span><span class="team-name">Brazil</span></div>
+                        <div class="time-badge"><span class="time-label">Time (EAT)</span><span class="time-value">01:00</span></div>
+                        <div class="team-display"><span class="flag">🇲🇦</span><span class="team-name">Morocco</span></div>
+                    </div>
+                    <div class="stadium-footer">🏟 New York New Jersey Stadium</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO SECTION -->
+        <section id="photos" class="section-block">
+            <h3 class="section-title">Official Stadium & Press Imagery</h3>
+            <div class="photo-gallery">
+                <div class="photo-wrapper">
+                    <img src="https://unsplash.com" alt="Stadium">
+                    <div class="photo-caption">Host Stadium Setup</div>
+                </div>
+                <div class="photo-wrapper">
+                    <img src="https://unsplash.com" alt="Ball">
+                    <div class="photo-caption">Match Ball Diagnostics</div>
+                </div>
+                <div class="photo-wrapper">
+                    <img src="https://unsplash.com" alt="Fans">
+                    <div class="photo-caption">Supporter Arena Training</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO SECTION -->
+        <section id="videos" class="section-block">
+            <h3 class="section-title">Official Broadcast Video Ports</h3>
+            <div class="video-gallery">
+                <div class="video-container">
+                    <div class="iframe-wrapper">
+                        <iframe src="https://youtube.com" title="Video A" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-meta">
+                        <span class="video-title">Host City Stadium Documentaries</span>
+                        <span class="badge-video">2K Port</span>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <div class="iframe-wrapper">
+                        <iframe src="https://youtube.com" title="Video B" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-meta">
+                        <span class="video-title">Historic Archival Highlights</span>
+                        <span class="badge-video" style="background-color:rgba(16,185,129,0.2); color:#34d399">Live Feed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        &copy; 2026 World Cup Platform Hub Engine. Separated CSS Structure Profile.
+    </footer>
+
+    <script>
+        function runCountdownTelemetry() {
+            const matchKickoffDate = new Date('2026-06-11T22:00:00+03:00').getTime();
+            const currentSystemTime = new Date().getTime();
+            const timeDifference = matchKickoffDate - currentSystemTime;
+            const elementTarget = document.getElementById('clock');
+
+            if (timeDifference <= 0) {
+                elementTarget.innerHTML = "⚽ THE WORLD CUP IS OFFICIALLY LIVE! ⚽";
+                return;
+            }
+
+            const d = Math.floor(timeDifference / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            const h = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            const m = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            const s = Math.floor((timeDifference % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+            elementTarget.innerHTML = `${d}d : ${h}h : ${m}m : ${s}s`;
+        }
+        setInterval(runCountdownTelemetry, 1000);
+        runCountdownTelemetry();
+    </script>
+</body>
+</html>
